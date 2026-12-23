@@ -1,0 +1,1721 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F6F2EA">
+<title>Aref · كل اللي عملته</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23122A2E'/%3E%3Ctext x='32' y='44' font-size='34' font-family='serif' font-weight='700' fill='%23D8B465' text-anchor='middle'%3E%D8%B9%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F6F2EA;
+  --paper-2:#EFE9DD;
+  --card:#FFFDF9;
+  --ink:#152A2E;
+  --ink-2:#3C4E51;
+  --mut:#7A8586;
+  --line:#E4DCCB;
+  --gold:#C08E33;
+  --gold-soft:#EBD9B4;
+  --teal:#1D6A67;
+  --teal-soft:#DCEAE8;
+  --shadow:0 1px 2px rgba(21,42,46,.05),0 8px 24px -12px rgba(21,42,46,.18);
+  --shadow-lg:0 2px 6px rgba(21,42,46,.06),0 28px 60px -24px rgba(21,42,46,.35);
+  --r:20px;
+  --f:"IBM Plex Sans Arabic","Segoe UI",system-ui,sans-serif;
+  --fl:"Inter","IBM Plex Sans Arabic",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0F1B1E; --paper-2:#0B1517; --card:#16262A; --ink:#F1EDE4; --ink-2:#C9D2D1;
+    --mut:#8B9A9B; --line:#26383C; --gold:#D8B465; --gold-soft:#3A3222; --teal:#6FC0B7;
+    --teal-soft:#17322F;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 28px -14px rgba(0,0,0,.7);
+    --shadow-lg:0 2px 8px rgba(0,0,0,.4),0 30px 60px -24px rgba(0,0,0,.8);
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0F1B1E; --paper-2:#0B1517; --card:#16262A; --ink:#F1EDE4; --ink-2:#C9D2D1;
+  --mut:#8B9A9B; --line:#26383C; --gold:#D8B465; --gold-soft:#3A3222; --teal:#6FC0B7;
+  --teal-soft:#17322F;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 28px -14px rgba(0,0,0,.7);
+  --shadow-lg:0 2px 8px rgba(0,0,0,.4),0 30px 60px -24px rgba(0,0,0,.8);
+}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;font-family:var(--f);background:var(--paper);color:var(--ink);
+  line-height:1.65;font-size:16px;
+  background-image:
+    radial-gradient(900px 420px at 100% -8%, rgba(192,142,51,.10), transparent 70%),
+    radial-gradient(700px 360px at -10% 0%, rgba(29,106,103,.08), transparent 70%);
+  background-repeat:no-repeat;
+}
+.wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 18px}
+button{font-family:inherit;cursor:pointer}
+b,strong{font-weight:700}
+
+/* ---------- top bar ---------- */
+.top{position:sticky;top:0;z-index:30;backdrop-filter:saturate(140%) blur(14px);
+  background:color-mix(in srgb, var(--paper) 86%, transparent);
+  border-bottom:1px solid color-mix(in srgb, var(--line) 70%, transparent)}
+.top-in{display:flex;align-items:center;justify-content:space-between;height:62px}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.mark{
+  width:38px;height:38px;border-radius:12px;flex:0 0 auto;
+  background:linear-gradient(160deg,#1B3A3E,#0E2226);
+  color:#D8B465;font-weight:700;font-size:20px;display:grid;place-items:center;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18), 0 6px 14px -8px rgba(21,42,46,.9);
+}
+.brand-txt{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.brand-txt b{font-size:16px;letter-spacing:.2px}
+.brand-txt i{font-style:normal;font-size:11.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.icon-btn{
+  width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);
+  display:grid;place-items:center;color:var(--ink-2);box-shadow:var(--shadow);
+}
+.icon-btn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
+.icon-btn:active{transform:scale(.96)}
+
+/* ---------- hero ---------- */
+.hero{padding:34px 0 6px}
+.hero h1{
+  margin:0 0 12px;font-size:clamp(28px,7.4vw,46px);line-height:1.22;font-weight:700;letter-spacing:-.4px;
+}
+.hero h1 span{color:var(--gold)}
+.hero p{margin:0;max-width:52ch;color:var(--ink-2);font-size:15px}
+.counts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.pill{
+  display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:999px;
+  background:var(--card);border:1px solid var(--line);font-size:13px;color:var(--ink-2);
+  box-shadow:var(--shadow)
+}
+.pill b{color:var(--ink);font-size:13.5px}
+.pill .d{width:6px;height:6px;border-radius:50%;background:var(--gold)}
+
+/* ---------- search ---------- */
+.searchbox{
+  position:relative;margin:22px 0 8px;display:flex;align-items:center;gap:10px;
+  background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0 14px;height:54px;
+  box-shadow:var(--shadow);transition:border-color .18s, box-shadow .18s;
+}
+.searchbox:focus-within{border-color:color-mix(in srgb,var(--gold) 55%,var(--line));
+  box-shadow:0 0 0 4px color-mix(in srgb,var(--gold) 16%,transparent),var(--shadow)}
+.searchbox svg{width:20px;height:20px;flex:0 0 auto;fill:none;stroke:var(--mut);stroke-width:1.8;stroke-linecap:round}
+.searchbox input{
+  flex:1;min-width:0;border:0;outline:0;background:transparent;font-family:inherit;
+  font-size:15.5px;color:var(--ink);height:100%;
+}
+.searchbox input::placeholder{color:var(--mut)}
+.clear{border:0;background:var(--paper-2);color:var(--ink-2);width:26px;height:26px;border-radius:50%;font-size:17px;line-height:1;display:grid;place-items:center}
+
+/* ---------- sections ---------- */
+.sec{margin-top:34px}
+.sec-head{display:flex;align-items:baseline;gap:10px;margin-bottom:14px}
+.sec-head h2{margin:0;font-size:19px;font-weight:700;letter-spacing:-.2px}
+.sec-head .n{font-size:12.5px;color:var(--mut);font-family:var(--fl)}
+.sec-head .rule{flex:1;height:1px;background:var(--line)}
+
+.grid{display:grid;gap:12px;grid-template-columns:1fr}
+
+/* ---------- card ---------- */
+.card{
+  position:relative;display:flex;flex-direction:column;cursor:pointer;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;
+  box-shadow:var(--shadow);transition:transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+  color:inherit;overflow:hidden;
+}
+.card::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--gold) 60%,transparent),transparent);opacity:0;transition:opacity .18s}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);border-color:color-mix(in srgb,var(--gold) 34%,var(--line))}
+.card:hover::before{opacity:1}
+.card:active{transform:translateY(0) scale(.997)}
+.card:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.card-top{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.ct-txt{min-width:0;display:flex;flex-direction:column;gap:1px}
+.tile{
+  width:48px;height:48px;flex:0 0 auto;border-radius:14px;display:grid;place-items:center;
+  font-weight:700;font-size:21px;color:#fff;position:relative;overflow:hidden;
+  background:linear-gradient(150deg,#2A4C50,#12292D);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22), inset 0 -8px 18px rgba(0,0,0,.28), 0 8px 16px -10px rgba(21,42,46,.8);
+}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,255,255,.16),transparent 45%)}
+.tile.t-gold{background:linear-gradient(150deg,#C79A43,#8A6420)}
+.tile.t-teal{background:linear-gradient(150deg,#2C8C84,#155B58)}
+.tile.t-clay{background:linear-gradient(150deg,#B4735A,#7C4536)}
+.tile.t-ink{background:linear-gradient(150deg,#3A4A55,#1B262C)}
+.tile svg{width:23px;height:23px;fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;position:relative;z-index:1}
+.tile .l{position:relative;z-index:1;line-height:1}
+.card-top h3{margin:0;font-size:16px;font-weight:700;letter-spacing:-.2px;line-height:1.35}
+.latin{font-family:var(--fl);font-size:11px;color:var(--mut);letter-spacing:.2px;line-height:1.4;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card p{margin:0;font-size:13.5px;color:var(--ink-2);line-height:1.6;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px}
+.chip{
+  font-size:11.5px;color:var(--ink-2);background:var(--paper-2);border-radius:8px;padding:3px 8px;
+  font-family:var(--fl);letter-spacing:.1px;white-space:nowrap
+}
+.chip.k{background:var(--gold-soft);color:color-mix(in srgb,var(--gold) 70%,var(--ink));font-weight:600}
+.chip.soon{background:transparent;border:1px dashed var(--line);color:var(--mut)}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  margin-top:auto;padding-top:13px;padding-top:13px;border-top:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+.kind{font-size:11.5px;color:var(--mut)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  border:0;border-radius:11px;padding:8px 15px;font-size:12.8px;font-weight:600;white-space:nowrap;
+  background:linear-gradient(160deg,#1F4044,#12292D);color:#F7F2E7;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16), 0 8px 18px -12px rgba(21,42,46,.9);
+  text-decoration:none;transition:transform .14s ease,filter .14s ease
+}
+.btn:hover{filter:brightness(1.08)}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:var(--ink-2);border:1px solid var(--line);box-shadow:none;font-weight:500}
+.btn.ghost:hover{background:var(--paper-2);filter:none}
+.btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.btn[aria-disabled="true"]{background:var(--paper-2);color:var(--mut);box-shadow:none;cursor:default}
+
+/* ---------- empty ---------- */
+.empty{text-align:center;padding:56px 18px 30px;color:var(--mut)}
+.empty-ico{font-size:34px;opacity:.5;line-height:1;display:flex;justify-content:center}
+.empty-ico svg{width:38px;height:38px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.empty b{display:block;color:var(--ink);margin:10px 0 4px;font-size:16px}
+.empty span{font-size:13.5px}
+
+
+/* ---------- section entry cards (home) ---------- */
+.sec-cards{display:grid;gap:12px;margin-top:26px;min-width:0}
+@media (min-width:620px){.sec-cards{grid-template-columns:1fr 1fr}}
+.sec-card{
+  display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit;min-width:0;
+  background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;
+  box-shadow:var(--shadow);transition:transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+}
+.sec-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg);border-color:color-mix(in srgb,var(--gold) 34%,var(--line))}
+.sec-card:active{transform:scale(.995)}
+.sec-ico{
+  width:56px;height:56px;flex:0 0 auto;border-radius:18px;display:grid;place-items:center;
+  background:linear-gradient(150deg,#2A4C50,#12292D);color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.2), inset 0 -8px 18px rgba(0,0,0,.25), 0 10px 20px -14px rgba(21,42,46,.9);
+}
+.sec-ico svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.sec-ico.s-sites{background:linear-gradient(150deg,#2C8C84,#155B58)}
+.sec-ico.s-files{background:linear-gradient(150deg,#B4735A,#7C4536)}
+.sec-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.sec-top{display:flex;align-items:center;gap:8px}
+.sec-top b{font-size:17px;font-weight:700}
+.sec-n{font-style:normal;font-family:var(--fl);font-size:11.5px;color:color-mix(in srgb,var(--gold) 70%,var(--ink));
+  background:var(--gold-soft);border-radius:999px;padding:1px 8px;line-height:1.6}
+.sec-sub{font-size:13px;color:var(--ink-2)}
+.sec-prev{font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chev{width:34px;height:34px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;
+  background:var(--paper-2);color:var(--ink-2)}
+.chev svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- section page head ---------- */
+.page-head{display:flex;align-items:center;gap:12px;padding:24px 0 18px}
+.back{width:40px;height:40px;flex:0 0 auto;border-radius:13px;display:grid;place-items:center;
+  background:var(--card);border:1px solid var(--line);color:var(--ink);box-shadow:var(--shadow);text-decoration:none}
+.back svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.back:active{transform:scale(.96)}
+.ph-txt h2{margin:0;font-size:22px;font-weight:700;letter-spacing:-.3px}
+.ph-txt span{font-size:12.5px;color:var(--mut);display:block}
+
+/* ---------- footer ---------- */
+.foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;
+  margin:44px 0 34px;padding-top:20px;border-top:1px solid var(--line);
+  font-size:12px;color:var(--mut);text-align:center}
+.foot b{color:var(--ink-2)}
+.dot{opacity:.5}
+
+/* ---------- sheet ---------- */
+.sheet{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center}
+.sheet[hidden]{display:none}
+.sheet-back{position:absolute;inset:0;background:rgba(11,21,23,.5);backdrop-filter:blur(3px);animation:fade .2s ease}
+.sheet-card{
+  position:relative;width:100%;max-width:560px;background:var(--card);border-radius:24px 24px 0 0;
+  padding:22px 20px 26px;box-shadow:var(--shadow-lg);animation:up .26s cubic-bezier(.22,.9,.3,1);
+  max-height:88vh;overflow:auto
+}
+.sheet-x{position:absolute;top:12px;left:14px;border:0;background:var(--paper-2);color:var(--ink-2);
+  width:30px;height:30px;border-radius:50%;font-size:19px;line-height:1;display:grid;place-items:center}
+@keyframes up{from{transform:translateY(22px);opacity:.6}to{transform:none;opacity:1}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.sheet-head{display:flex;align-items:center;gap:13px;margin:2px 0 14px;padding-left:38px}
+.sheet .tile{width:54px;height:54px;font-size:23px}
+.sheet h3{margin:0;font-size:19px;line-height:1.3}
+.sheet .latin{font-size:11.5px}
+.sheet p{margin:0 0 16px;color:var(--ink-2);font-size:14.5px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:9px 14px;font-size:13.5px;
+  border-top:1px solid var(--line);padding-top:14px;margin-bottom:16px}
+.kv dt{color:var(--mut);font-size:12.5px}
+.kv dd{margin:0;color:var(--ink);font-family:var(--fl)}
+.sheet .row{display:flex;gap:9px;flex-wrap:wrap}
+.linkbox{display:flex;align-items:center;gap:8px;background:var(--paper-2);border:1px solid var(--line);
+  border-radius:12px;padding:10px 12px;margin-bottom:14px}
+.linkbox code{flex:1;min-width:0;text-overflow:ellipsis;white-space:nowrap;
+  font-family:var(--fl);font-size:12px;color:var(--ink-2);direction:ltr;text-align:left}
+
+/* ---------- toast ---------- */
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:80;
+  background:#12292D;color:#F7F2E7;padding:10px 18px;border-radius:999px;font-size:13px;
+  box-shadow:0 16px 40px -18px rgba(0,0,0,.8);animation:up .2s ease}
+
+/* ---------- tablet / desktop ---------- */
+@media (min-width:620px){
+  .wrap{padding:0 26px}
+  .grid{grid-template-columns:1fr 1fr;gap:14px}
+  .hero{padding:46px 0 8px}
+}
+@media (min-width:980px){
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .sec-apps .grid,.sec-sites .grid{grid-template-columns:1fr 1fr}
+  .sheet{align-items:center}
+  .sheet-card{border-radius:24px;padding:26px 26px 30px}
+}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---------- علاج العيلة ---------- */
+.sec-ico.s-family{background:linear-gradient(150deg,#B4735A,#7C4536)}
+.fam-month{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 16px 14px;
+  box-shadow:var(--shadow);margin-bottom:14px;
+}
+.fm-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.fm-step{width:38px;height:38px;flex:0 0 auto;border-radius:12px;border:1px solid var(--line);background:var(--paper-2);
+  color:var(--ink-2);display:grid;place-items:center}
+.fm-step svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fm-step:active{transform:scale(.96)}
+.fm-lab{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0}
+.fm-lab b{font-size:16px}
+.fm-lab i{font-style:normal;font-size:12px;color:var(--mut);font-family:var(--fl)}
+.fm-bar{height:7px;border-radius:999px;background:var(--paper-2);overflow:hidden;margin:14px 0 9px}
+.fm-bar span{display:block;height:100%;border-radius:999px;
+  background:linear-gradient(90deg,var(--gold),color-mix(in srgb,var(--gold) 55%,var(--teal)));transition:width .3s ease}
+.fm-bar.sm{height:5px;margin:8px 0 0}
+.fm-foot{display:flex;justify-content:space-between;font-size:12px;color:var(--mut)}
+.fam-chips{display:flex;gap:7px;overflow-x:auto;padding:2px 0 4px;margin:2px 0 14px;scrollbar-width:none}
+.fam-chips::-webkit-scrollbar{display:none}
+.chip-btn{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);
+  background:var(--card);color:var(--ink-2);border-radius:999px;padding:7px 13px;font-size:12.5px;font-family:inherit}
+.chip-btn i{font-style:normal;font-family:var(--fl);font-size:11px;color:var(--mut)}
+.chip-btn.on{background:linear-gradient(160deg,#1F4044,#12292D);color:#F7F2E7;border-color:transparent}
+.chip-btn.on i{color:rgba(247,242,231,.7)}
+.fam-member{
+  display:flex;align-items:center;gap:13px;text-decoration:none;color:inherit;
+  background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:10px;
+  box-shadow:var(--shadow);transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease;
+}
+.fam-member:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg);border-color:color-mix(in srgb,var(--gold) 34%,var(--line))}
+.fam-member:active{transform:scale(.995)}
+.fam-member .tile{width:44px;height:44px;border-radius:13px;font-size:18px}
+.fam-member .tile svg{width:21px;height:21px}
+.fm-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.fm-top{display:flex;align-items:center;gap:8px}
+.fm-top b{font-size:15.5px}
+.fam-res{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+.fam-res-head{display:flex;justify-content:space-between;align-items:center;padding:11px 14px;
+  border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent);font-size:12.5px;color:var(--mut)}
+.fam-res-head i{font-style:normal;font-family:var(--fl)}
+.drug-line{display:flex;align-items:center;gap:10px;width:100%;border:0;background:transparent;
+  border-bottom:1px solid color-mix(in srgb,var(--line) 55%,transparent);padding:12px 14px;text-align:right;color:inherit;font-family:inherit}
+.drug-line:last-child{border-bottom:0}
+.drug-line:hover{background:var(--paper-2)}
+.dl-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.dl-main b{font-size:14px;font-weight:600}
+.dl-main i{font-style:normal;font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dl-who{font-size:11.5px;color:var(--mut);background:var(--paper-2);border-radius:999px;padding:2px 9px;flex:0 0 auto}
+.fam-prog{height:7px;border-radius:999px;background:var(--paper-2);overflow:hidden;margin:0 0 16px}
+.fam-prog span{display:block;height:100%;border-radius:999px;
+  background:linear-gradient(90deg,var(--gold),color-mix(in srgb,var(--gold) 55%,var(--teal)));transition:width .3s ease}
+.fam-actions{display:flex;gap:8px;margin-bottom:12px}
+.fam-actions .btn svg,.fam-tools .btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.fam-rows{display:flex;flex-direction:column;gap:8px}
+.drug-row{display:flex;align-items:center;gap:11px;background:var(--card);border:1px solid var(--line);
+  border-radius:15px;padding:11px 12px;box-shadow:var(--shadow);transition:border-color .2s,background .2s}
+.drug-row.on{background:color-mix(in srgb,var(--teal-soft) 65%,var(--card));border-color:color-mix(in srgb,var(--teal) 30%,var(--line))}
+.drug-row.flash{animation:flash 1.4s ease}
+@keyframes flash{0%,100%{border-color:var(--line)}25%,70%{border-color:var(--gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 20%,transparent)}}
+.drug-tick{width:30px;height:30px;flex:0 0 auto;border-radius:9px;border:1.5px solid var(--line);
+  background:var(--paper-2);color:transparent;font-size:15px;line-height:1;display:grid;place-items:center;font-family:var(--fl)}
+.drug-row.on .drug-tick{background:linear-gradient(160deg,#2C8C84,#155B58);border-color:transparent;color:#fff}
+.dr-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.dr-txt b{font-size:14px;font-weight:600;line-height:1.4;word-break:break-word}
+.dr-txt span{font-size:11.5px;color:var(--mut)}
+.drug-row.on .dr-txt b{text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--teal) 60%,transparent);text-decoration-thickness:1.5px}
+.dr-actions{display:flex;gap:4px;flex:0 0 auto}
+.icon-sm{width:30px;height:30px;border-radius:9px;border:1px solid var(--line);background:var(--card);
+  color:var(--ink-2);display:grid;place-items:center}
+.icon-sm svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.icon-sm.danger{color:#A9503E}
+.drug-form{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px;box-shadow:var(--shadow)}
+.drug-form label{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--mut);margin-bottom:10px}
+.drug-form input,.drug-form select{font-family:inherit;font-size:14px;color:var(--ink);background:var(--paper-2);
+  border:1px solid var(--line);border-radius:10px;padding:9px 11px;outline:0;width:100%}
+.drug-form input:focus,.drug-form select:focus{border-color:color-mix(in srgb,var(--gold) 55%,var(--line))}
+.df-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.df-actions{display:flex;gap:8px}
+.fam-note{margin:18px 0 12px;font-size:11.5px;color:var(--mut);text-align:center}
+.fam-tools{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:8px}
+.fam-tools.center{margin-top:18px}
+.empty.small{padding:34px 18px 26px}
+@media (min-width:620px){
+  .fam-member{margin-bottom:12px}
+}
+.icon-sm.armed{width:auto;min-width:44px;padding:0 8px;background:#A9503E;color:#fff;border-color:transparent;font-size:11px;font-family:var(--f)}
+
+/* ---------- جدول أدوية الفرد ---------- */
+.fam-table{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+.ft-head,.ft-row{display:grid;grid-template-columns:minmax(0,1fr) 66px 44px 54px;gap:4px;align-items:center;padding:8px 9px}
+.ft-head{background:var(--paper-2);border-bottom:1px solid var(--line);
+  font-size:10.5px;color:var(--mut);font-weight:600;letter-spacing:.1px}
+.ft-row{border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
+.ft-row:last-child{border-bottom:0}
+.ft-row.on{background:color-mix(in srgb,var(--teal-soft) 60%,var(--card))}
+.ft-row.flash{animation:flash 1.4s ease}
+.ft-name{display:flex;align-items:center;gap:4px;min-width:0}
+.ft-name b{font-size:12px;font-weight:600;line-height:1.35;overflow-wrap:break-word;word-break:normal;hyphens:none;min-width:0}
+.ft-row.on .ft-name b{text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--teal) 60%,transparent);text-decoration-thickness:1.5px}
+.ft-edit{flex:0 0 auto;width:18px;height:18px;border:0;background:transparent;color:var(--mut);display:grid;place-items:center;padding:0}
+.ft-edit svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ft-conc,.ft-qty{font-size:10.5px;color:var(--ink-2);font-family:var(--fl);line-height:1.35;overflow-wrap:break-word;word-break:normal}
+.ft-buy{display:flex;align-items:center;justify-content:flex-end;gap:4px}
+.ft-del{width:20px;height:20px;border:0;background:transparent;color:#A9503E;display:grid;place-items:center;padding:0;font-size:10.5px;font-family:var(--f)}
+.ft-del svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ft-del.armed{width:auto;min-width:40px;height:22px;padding:0 5px;border-radius:7px;background:#A9503E;color:#fff}
+.fam-table .drug-tick{width:22px;height:22px;border-radius:6px;font-size:12px}
+.fam-table .drug-form{margin:8px 10px}
+
+/* ---------- كارت الفرد في الصفحة الواحدة ---------- */
+.fam-block{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:13px 12px 12px;
+  box-shadow:var(--shadow);margin-bottom:12px}
+.fam-block-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.fam-block-head .tile{width:38px;height:38px;border-radius:12px;font-size:16px}
+.fam-block-head .tile svg{width:19px;height:19px}
+.fam-block-head .fm-txt{flex:1;min-width:0}
+.add-btn{padding:6px 10px;font-size:11.5px;border-radius:10px}
+.add-btn svg{width:13px;height:13px}
+.fam-prog.sm{height:5px;margin:0 0 10px}
+.fam-block .fam-table{border-radius:12px;box-shadow:none}
+.fam-block .fam-table .ft-head{background:var(--paper-2)}
+.ft-empty{padding:16px 12px;text-align:center;font-size:12px;color:var(--mut)}
+.linkish{border:0;background:transparent;color:var(--gold);font-family:inherit;font-size:12px;font-weight:600;padding:0;text-decoration:underline;text-underline-offset:3px}
+
+/* shared store line */
+.fam-share{margin:2px 2px 12px;font-size:11.5px;color:var(--mut);display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center;line-height:1.55;text-align:center}
+.fam-sync{font-size:10.5px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:var(--ink-2);background:var(--card);white-space:nowrap}
+.fam-sync.saving,.fam-sync.loading{color:var(--mut)}
+.fam-sync.saved{color:#1d6b53}
+.fam-sync.error{color:#a5432f;border-color:#a5432f55}
+[data-theme="dark"] .fam-sync.saved{color:#7fc9a9}
+[data-theme="dark"] .fam-sync.error{color:#e0917c}
+
+/* ---------- تعديل اسم الفرد ---------- */
+.mem-edit{width:23px;height:23px;border-radius:8px;border:1px solid var(--line);background:var(--paper-2);
+  color:var(--ink-2);display:inline-flex;align-items:center;justify-content:center;padding:0;cursor:pointer;flex:0 0 auto}
+.mem-edit svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mem-edit:hover{border-color:color-mix(in srgb,var(--gold) 45%,var(--line));color:var(--ink)}
+.fam-block-head.editing{display:block}
+.mem-form{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;width:100%}
+.mf-title{grid-column:1/-1;display:flex;align-items:center;gap:8px;margin-bottom:2px}
+.mf-title b{font-size:13.5px;color:var(--ink)}
+.mf-title .tile{width:28px;height:28px;border-radius:9px;font-size:13px}
+.mf-title .tile svg{width:15px;height:15px}
+.mem-form label{display:flex;flex-direction:column;gap:4px;font-size:10.5px;color:var(--mut);min-width:0}
+.mem-form input{font-family:inherit;font-size:13.5px;color:var(--ink);background:var(--paper-2);
+  border:1px solid var(--line);border-radius:10px;padding:8px 10px;outline:0;width:100%}
+.mem-form input:focus{border-color:color-mix(in srgb,var(--gold) 55%,var(--line))}
+.mf-actions{display:flex;gap:6px;grid-column:1/-1;justify-content:flex-end;margin-top:2px}
+.mf-actions .btn{padding:8px 14px;font-size:12.5px}
+
+/* ---------- زرار نسخ اللينك ---------- */
+.cf-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.copy-btn{font-size:11.5px;padding:8px 11px;gap:5px;white-space:nowrap}
+.copy-btn svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.copy-btn:active{transform:scale(.97)}
+@media (max-width:360px){.copy-btn{font-size:11px;padding:7px 9px}}
+
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">ع</span>
+      <span class="brand-txt">
+        <b>Aref</b>
+        <i>كل اللي عملته، في مكان واحد</i>
+      </span>
+    </div>
+    <button id="theme" class="icon-btn" type="button" aria-label="تبديل المظهر">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v2m0 14v2M3 12h2m14 0h2M5.6 5.6l1.4 1.4m10 10 1.4 1.4m0-12.8-1.4 1.4m-10 10L5.6 18.4"/><circle cx="12" cy="12" r="4.2"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="view"></div>
+
+  <footer class="foot">
+    <span>آخر تحديث للصفحة: <b id="built">—</b></span>
+    <span class="dot">·</span>
+    <span>اللينكات دائمة، ومفيش حاجة بتتمسح.</span>
+  </footer>
+</main>
+
+<div id="sheet" class="sheet" hidden>
+  <div class="sheet-back" data-close></div>
+  <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <button class="sheet-x" type="button" data-close aria-label="قفل">×</button>
+    <div id="sheetBody"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+
+<script>window.HUB_FAMILY_VIEW={single:true,table:true};</script>
+<script>window.HUB_FAMILY_SYNC={"url":"https://family-meds-6814e-default-rtdb.europe-west1.firebasedatabase.app/family.json"};</script>
+<script>
+/* ملف مبني آليًا — عدّل items.json وشغّل build.py */
+
+const BUILT = "2026-12-23";
+
+const SITE_URL = "https://abdospot.github.io/hub/";
+
+const SECTIONS = [
+  {
+    "id": "apps",
+    "title": "تطبيقات",
+    "note": "بتنزل على الموبايل"
+  },
+  {
+    "id": "sites",
+    "title": "مواقع",
+    "note": "بتفتح من المتصفح"
+  },
+  {
+    "id": "files",
+    "title": "ملفات",
+    "note": "كتب ومذكرات PDF"
+  },
+  {
+    "id": "family",
+    "title": "علاج العيلة",
+    "note": "قائمة الأدوية الشهرية",
+    "tool": true
+  }
+];
+
+const ITEMS = [
+  {
+    "id": "abaati-med",
+    "sec": "apps",
+    "name": "عبعاطي Med",
+    "latin": "Abaati Med · Surgery & Endocrine",
+    "desc": "تراكر المذاكرة: متابعة الدروس، بنك الأسئلة، جدول المذاكرة، والعملي. التقدم بيتزامن على حسابك.",
+    "version": "8.6",
+    "updated": "2026-12-22",
+    "kind": "APK",
+    "letter": "ع",
+    "tone": "ink",
+    "file": "files/abaati-med.apk",
+    "url": "https://abdullah-tracker.web.app",
+    "ready": true,
+    "size": 25069037
+  },
+  {
+    "id": "academy",
+    "sec": "apps",
+    "name": "الأكاديمية",
+    "latin": "Academy",
+    "desc": "متابعة حصص الطلاب والباقات والتقارير الشهرية، مع تنبيه قبل الحصة ونسخة احتياطية يومية.",
+    "version": "4",
+    "updated": "2026-12-12",
+    "kind": "APK",
+    "letter": "أ",
+    "tone": "gold",
+    "file": "files/academy.apk",
+    "url": null,
+    "ready": true,
+    "size": 669430
+  },
+  {
+    "id": "flousy",
+    "sec": "apps",
+    "name": "فلوسي",
+    "latin": "Flousy",
+    "desc": "كل فلوسك في مكان واحد: حسابات، مصاريف، ميزانية لكل فئة، واللي ليك عند الناس. بيشتغل من غير نت.",
+    "version": "1.2",
+    "updated": "2026-12-23",
+    "kind": "APK",
+    "letter": "ف",
+    "tone": "gold",
+    "file": "files/flousy.apk",
+    "url": null,
+    "ready": true,
+    "size": 152420
+  },
+  {
+    "id": "teaching",
+    "sec": "sites",
+    "name": "Quran Heroes",
+    "latin": "موقع التدريس",
+    "desc": "قصار السور، نور البيان، الأذكار، والمراجعة — بألعاب للطلاب. بيسأل على اسم الطالب في الأول.",
+    "version": null,
+    "updated": "2026-12-03",
+    "kind": "SITE",
+    "letter": "ت",
+    "tone": "teal",
+    "file": null,
+    "url": "https://abdospot.github.io/teaching/",
+    "ready": false,
+    "size": null
+  },
+  {
+    "id": "academy-site",
+    "sec": "sites",
+    "name": "موقع الأكاديمية",
+    "latin": "Arabic Shadows Academy",
+    "desc": "موقع متابعة الطلاب والحصص والتقارير. التصميم الجديد على نسخة تجريبية لسه ما نزلش.",
+    "version": null,
+    "updated": "2026-11-29",
+    "kind": "SITE",
+    "letter": "أ",
+    "tone": "gold",
+    "file": null,
+    "url": "https://abdospot.github.io/",
+    "ready": false,
+    "size": null
+  },
+  {
+    "id": "tracker-web",
+    "sec": "sites",
+    "name": "عبعاطي Med · ويب",
+    "latin": "abdullah-tracker.web.app",
+    "desc": "نفس التراكر يفتح من المتصفح على أي جهاز، والتقدم بيتزامن على حسابك.",
+    "version": null,
+    "updated": "2026-12-22",
+    "kind": "SITE",
+    "letter": "ع",
+    "tone": "ink",
+    "file": null,
+    "url": "https://abdullah-tracker.web.app",
+    "ready": false,
+    "size": null
+  },
+  {
+    "id": "peds-web",
+    "sec": "sites",
+    "name": "الأطفال والإنفكشز · ويب",
+    "latin": "Pediatrics + Infectious",
+    "desc": "نسخة المتصفح من تطبيق الأطفال والإنفكشز، بنفس الأسئلة والشرح.",
+    "version": null,
+    "updated": "2026-12-22",
+    "kind": "SITE",
+    "letter": "ط",
+    "tone": "teal",
+    "file": null,
+    "url": "https://abdullah-tracker.web.app/peds-infectious/",
+    "ready": false,
+    "size": null
+  }
+];
+
+</script>
+<script>
+/* علاج العيلة — قائمة أدوية شهرية. البيانات على جهاز صاحب الصفحة بس، مش في الصفحة نفسها. */
+(function () {
+  "use strict";
+
+  const KEY = "hub-family-v1";
+  const AR_MONTHS = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+
+  const FAM_PRESETS = {
+    split: { single: false, table: true },
+    cards: { single: false, table: false },
+    one: { single: true, table: true },
+    "one-cards": { single: true, table: false }
+  };
+  const famParam = new URLSearchParams(location.search).get("fam");
+  const VIEW = Object.assign({ single: true, table: true }, window.HUB_FAMILY_VIEW || {}, FAM_PRESETS[famParam] || {});
+  const SYNC = window.HUB_FAMILY_SYNC || null;
+  const SYNC_ON = !!(SYNC && SYNC.url);
+  const state = { q: "", chip: "all", month: null, addMember: null, editing: null, flash: null, confirmDel: null, editMember: null, sync: SYNC_ON ? "loading" : "off" };
+  let depth = 0;
+
+  const esc = (s) => (s == null ? "" : String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])));
+  const norm = (s) => (s || "").toString().toLowerCase()
+    .replace(/[\u0660-\u0669]/g, (c) => String(c.charCodeAt(0) - 0x0660))
+    .replace(/[\u06F0-\u06F9]/g, (c) => String(c.charCodeAt(0) - 0x06F0))
+    .replace(/[\u064B-\u0652\u0670\u0640]/g, "")
+    .replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه")
+    .replace(/[^\w\u0621-\u064A0-9\s.+-]/g, " ")
+    .replace(/\s+/g, " ").trim();
+  const uid = () => "d" + Math.random().toString(36).slice(2, 9);
+
+  /* ---------- icons (نفس لغة أيقونات الهب) ---------- */
+  const ICON = {
+    heart: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 8.6c0 4.3-5.6 8-8.4 10.1-2.8-2.1-8.4-5.8-8.4-10.1A4.6 4.6 0 0 1 8.2 4c1.6 0 2.9.8 3.8 2.1C12.9 4.8 14.2 4 15.8 4a4.6 4.6 0 0 1 4.6 4.6Z"/><path d="M5.6 12.2h3l1.4-2.4 1.9 4.4 1.5-2h4.9"/></svg>',
+    pill: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.6" y="8.4" width="18.8" height="7.2" rx="3.6" transform="rotate(-45 12 12)"/><path d="M8.5 8.5l7 7"/></svg>',
+    clip: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4.5" width="12" height="16" rx="2.5"/><path d="M9.5 4.5V3.2h5v1.3"/><path d="M9.2 10h5.6M9.2 13.4h5.6M9.2 16.8h3.4"/></svg>',
+    shield: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4 19 6v5.6c0 4.4-2.9 7-7 8.9-4.1-1.9-7-4.5-7-8.9V6z"/><path d="m9.2 11.8 2 2 3.6-3.9"/></svg>',
+    pencil: '<svg viewBox="0 0 24 24"><path d="M4.5 19.5h3l10-10a2.1 2.1 0 0 0-3-3l-10 10z"/><path d="M13.6 6.4l3 3"/></svg>',
+    trash: '<svg viewBox="0 0 24 24"><path d="M5.5 7h13"/><path d="M9 7V5.2h6V7"/><path d="M7.2 7l.8 12h8l.8-12"/></svg>',
+    plus: '<svg viewBox="0 0 24 24"><path d="M12 5.5v13M5.5 12h13"/></svg>',
+    down: '<svg viewBox="0 0 24 24"><path d="M12 4v10"/><path d="m8 10.5 4 4 4-4"/><path d="M5 19.5h14"/></svg>',
+    up: '<svg viewBox="0 0 24 24"><path d="M12 20V9.5"/><path d="m8 13.5 4-4 4 4"/><path d="M5 4.5h14"/></svg>'
+  };
+  const ICON_OF = { "heart-pulse": ICON.heart, pill: ICON.pill, clipboard: ICON.clip, shield: ICON.shield };
+
+  /* ---------- storage ---------- */
+  function monthKey(d) { const x = d || new Date(); return x.getFullYear() + "-" + String(x.getMonth() + 1).padStart(2, "0"); }
+  function monthLabel(k) {
+    const [y, m] = k.split("-").map(Number);
+    return AR_MONTHS[(m || 1) - 1] + " " + y;
+  }
+  function blank() { return { v: 1, members: [], ticks: {}, month: monthKey() }; }
+  function load() {
+    try {
+      const raw = localStorage.getItem(KEY);
+      if (!raw) return null;
+      const d = JSON.parse(raw);
+      if (!d || !Array.isArray(d.members)) return null;
+      if (!d.ticks || typeof d.ticks !== "object") d.ticks = {};
+      if (!Array.isArray(d.members)) d.members = [];
+      d.members.forEach((m) => { if (!Array.isArray(m.drugs)) m.drugs = []; });
+      if (!Array.isArray(d.tomb)) d.tomb = [];
+      if (!d.tun || typeof d.tun !== "object") d.tun = {};
+      if (!d.month) d.month = monthKey();
+      if (!d.renamed) {
+        let ch = false;
+        d.members.forEach((m) => {
+          if (m.ar === "عبدالله") { m.ar = "Aref"; ch = true; }
+          if (m.en === "Abdullah") { m.en = "Aref"; ch = true; }
+        });
+        d.renamed = 1;
+        if (ch) { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {} }
+      }
+      return d;
+    } catch (e) { return null; }
+  }
+  function save(d) {
+    try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) { toast("مقدرتش أحفظ على الجهاز"); }
+    if (SYNC_ON) pushSoon(d);
+  }
+
+  /* ---------- shared store ---------- */
+  const SYNC_LABEL = { loading: "بيحمّل…", saving: "بيتحفظ…", saved: "متزامن", error: "مش متصل — التعديل على الجهاز بس", empty: "مفيش قائمة على السيرفر" };
+  function syncLabel() { return SYNC_LABEL[state.sync] || ""; }
+  function paintSync() {
+    const el = document.getElementById("fsync");
+    if (el) { el.textContent = syncLabel(); el.className = "fam-sync " + state.sync; }
+  }
+  let pushTimer = null;
+  function pushSoon(d) {
+    state.sync = "saving";
+    paintSync();
+    clearTimeout(pushTimer);
+    pushTimer = setTimeout(() => push(d), 700);
+  }
+  function mergeDocs(remote, local) {
+    const out = JSON.parse(JSON.stringify(local));
+    const tomb = Array.from(new Set([].concat(remote.tomb || [], local.tomb || [])));
+    out.tomb = tomb;
+    const rm = new Map((remote.members || []).map((m) => [m.id, m]));
+    out.members = (local.members || []).map((m) => {
+      const r = rm.get(m.id);
+      if (!r) return m;
+      rm.delete(m.id);
+      const byId = new Map();
+      (r.drugs || []).forEach((x) => byId.set(x.id, x));
+      (m.drugs || []).forEach((x) => byId.set(x.id, x));
+      const drugs = Array.from(byId.values()).filter((x) => tomb.indexOf(x.id) < 0);
+      return Object.assign({}, r, m, { drugs });
+    });
+    rm.forEach((r) => {
+      const drugs = (r.drugs || []).filter((x) => tomb.indexOf(x.id) < 0);
+      out.members.push(Object.assign({}, r, { drugs }));
+    });
+    const ticks = {};
+    const months = Array.from(new Set(Object.keys(remote.ticks || {}).concat(Object.keys(local.ticks || {}))));
+    months.forEach((mo) => { ticks[mo] = Object.assign({}, (remote.ticks || {})[mo] || {}, (local.ticks || {})[mo] || {}); });
+    const tun = Object.assign({}, remote.tun || {}, local.tun || {});
+    Object.keys(tun).forEach((mo) => {
+      if (!ticks[mo]) return;
+      Object.keys(tun[mo] || {}).forEach((id) => { delete ticks[mo][id]; });
+    });
+    out.tun = tun;
+    out.ticks = ticks;
+    return out;
+  }
+
+  async function push(d) {
+    try {
+      let merged = d;
+      try {
+        const g = await fetch(SYNC.url + (SYNC.url.indexOf("?") >= 0 ? "&" : "?") + "t=" + Date.now(), { cache: "no-store" });
+        if (g.ok) {
+          const remote = await g.json();
+          if (remote && Array.isArray(remote.members)) merged = mergeDocs(remote, d);
+        }
+      } catch (e) { /* offline: push our own copy */ }
+      merged.updated = Date.now();
+      const body = JSON.stringify(merged);
+      const r = await fetch(SYNC.url, { method: "PUT", headers: { "Content-Type": "application/json" }, body });
+      if (!r.ok) throw new Error("put " + r.status);
+      try { localStorage.setItem(KEY, body); } catch (e) {}
+      state.sync = "saved";
+      const now = allDrugs(merged).length;
+      if (now !== allDrugs(d).length && onFamilyRoute()) repaint(true);
+    } catch (e) { state.sync = "error"; }
+    paintSync();
+  }
+  async function pull(initial) {
+    if (!SYNC_ON) return;
+    try {
+      const r = await fetch(SYNC.url + (SYNC.url.indexOf("?") >= 0 ? "&" : "?") + "t=" + Date.now(), { cache: "no-store" });
+      if (!r.ok) throw new Error("get " + r.status);
+      const remote = await r.json();
+      if (!remote || !Array.isArray(remote.members) || !remote.members.length) { state.sync = "empty"; paintSync(); return; }
+      const local = load();
+      const adopt = !local || !local.members.length || (remote.updated || 0) > (local.updated || 0)
+        || (initial && state.sync !== "error" && (remote.updated || 0) >= (local.updated || 0));
+      if (adopt) {
+        try { localStorage.setItem(KEY, JSON.stringify(remote)); } catch (e) {}
+        if (!state.month) state.month = remote.month || state.month;
+        state.sync = "saved";
+        if (onFamilyRoute()) repaint(true);
+      } else { state.sync = "saved"; }
+    } catch (e) { state.sync = "error"; }
+    paintSync();
+  }
+  function data() { const d = load() || blank(); if (!state.month) state.month = d.month || monthKey(); return d; }
+
+  function bought(d, m, id) { return !!(d.ticks[m] && d.ticks[m][id]); }
+  function allDrugs(d) { return d.members.reduce((a, m) => a.concat(m.drugs.map((x) => ({ ...x, member: m }))), []); }
+  function stats(d, m) {
+    const list = allDrugs(d);
+    const b = list.filter((x) => bought(d, m, x.id)).length;
+    const total = list.length;
+    return { total, bought: b, left: total - b, pct: total ? Math.round((b / total) * 100) : 0 };
+  }
+  function mStats(d, m, mem) {
+    const b = mem.drugs.filter((x) => bought(d, m, x.id)).length;
+    return { total: mem.drugs.length, bought: b, pct: mem.drugs.length ? Math.round((b / mem.drugs.length) * 100) : 0 };
+  }
+  function toast(msg) {
+    const t = document.getElementById("toast");
+    if (!t) return;
+    t.textContent = msg; t.hidden = false;
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => (t.hidden = true), 1900);
+  }
+
+
+  /* ---------- home card ---------- */
+  function card(sec) {
+    const d = load();
+    const n = d ? allDrugs(d).length : 0;
+    const who = d && d.members.length ? d.members.length + " أفراد" : "لسه مفيش قائمة";
+    return `<a class="sec-card" href="#/family" data-go="family">
+      <span class="sec-ico s-family">${ICON.heart}</span>
+      <span class="sec-txt">
+        <span class="sec-top"><b>${esc(sec.title)}</b>${n ? `<i class="sec-n">${n}</i>` : ""}</span>
+        <span class="sec-sub">${esc(sec.note)}</span>
+        <span class="sec-prev">${who}</span>
+      </span>
+      <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></span>
+    </a>`;
+  }
+
+  /* ---------- forms ---------- */
+  function drugForm(attrs, v) {
+    return `<form class="drug-form" ${attrs}>
+      <label>الاسم<input name="name" required autocomplete="off" value="${esc(v.name || "")}" placeholder="اسم الدواء"></label>
+      <div class="df-2">
+        <label>التركيز<input name="conc" autocomplete="off" value="${esc(v.conc || "")}" placeholder="5/10"></label>
+        <label>الكمية<input name="qty" autocomplete="off" value="${esc(v.qty || "")}" placeholder="علبة"></label>
+      </div>
+      <div class="df-actions">
+        <button class="btn" type="submit">حفظ</button>
+        <button class="btn ghost" type="button" data-fam="cancel">إلغاء</button>
+      </div>
+    </form>`;
+  }
+
+  /* ---------- table row ---------- */
+  function drugRow(d, x) {
+    const on = bought(d, state.month, x.id);
+    if (state.editing === x.id) return drugForm(`data-fam="save-edit" data-id="${esc(x.id)}"`, x);
+    return `<div class="ft-row${on ? " on" : ""}${state.flash === x.id ? " flash" : ""}" data-drug="${esc(x.id)}">
+      <span class="ft-name"><b>${esc(x.name)}</b>
+        <button class="ft-edit" type="button" data-fam="edit" data-id="${esc(x.id)}" aria-label="تعديل">${ICON.pencil}</button>
+      </span>
+      <span class="ft-conc">${esc(x.conc) || "—"}</span>
+      <span class="ft-qty">${esc(x.qty) || "—"}</span>
+      <span class="ft-buy">
+        <button class="ft-del${state.confirmDel === x.id ? " armed" : ""}" type="button" data-fam="del" data-id="${esc(x.id)}" aria-label="حذف">${state.confirmDel === x.id ? "تأكيد" : ICON.trash}</button>
+        <button class="drug-tick" type="button" data-fam="tick" data-id="${esc(x.id)}" aria-pressed="${on}" aria-label="تم الشراء">✓</button>
+      </span>
+    </div>`;
+  }
+
+  function rowCard(d, x) {
+    const on = bought(d, state.month, x.id);
+    if (state.editing === x.id) return drugForm(`data-fam="save-edit" data-id="${esc(x.id)}"`, x);
+    const bits = [x.conc, x.qty].filter(Boolean).map(esc).join(" · ");
+    return `<div class="drug-row${on ? " on" : ""}${state.flash === x.id ? " flash" : ""}" data-drug="${esc(x.id)}">
+      <button class="drug-tick" type="button" data-fam="tick" data-id="${esc(x.id)}" aria-pressed="${on}" aria-label="تم الشراء">✓</button>
+      <div class="dr-txt"><b>${esc(x.name)}</b><span>${bits || "—"}</span></div>
+      <div class="dr-actions">
+        <button class="icon-sm" type="button" data-fam="edit" data-id="${esc(x.id)}" aria-label="تعديل">${ICON.pencil}</button>
+        <button class="icon-sm danger${state.confirmDel === x.id ? " armed" : ""}" type="button" data-fam="del" data-id="${esc(x.id)}" aria-label="حذف">${state.confirmDel === x.id ? "تأكيد" : ICON.trash}</button>
+      </div>
+    </div>`;
+  }
+
+  function memberBlock(d, m) {
+    const s = mStats(d, state.month, m);
+    const head = `<div class="ft-head"><span>اسم الدواء</span><span>التركيز</span><span>الكمية</span><span>الشراء</span></div>`;
+    const body = m.drugs.length
+      ? m.drugs.map((x) => (VIEW.table ? drugRow(d, x) : rowCard(d, x))).join("")
+      : `<div class="ft-empty">مفيش أدوية لسه · <button class="linkish" type="button" data-fam="add" data-member="${esc(m.id)}">زوّد أول دواء</button></div>`;
+    const form = state.addMember === m.id ? drugForm(`data-fam="save-new" data-member="${esc(m.id)}"`, {}) : "";
+    const editingThis = state.editMember === m.id;
+    const headRow = editingThis
+      ? `<div class="fam-block-head editing">
+          <form class="mem-form" data-fam="memsave" data-member="${esc(m.id)}">
+            <div class="mf-title"><span class="tile t-${esc(m.tone || "ink")}">${ICON_OF[m.icon] || ICON.pill}</span><b>تعديل الاسم</b></div>
+            <label>الاسم<input name="ar" required autocomplete="off" value="${esc(m.ar)}" placeholder="اسم الفرد"></label>
+            <label>بالإنجليزي<input name="en" autocomplete="off" dir="ltr" value="${esc(m.en || "")}" placeholder="English"></label>
+            <div class="mf-actions">
+              <button class="btn" type="submit">حفظ</button>
+              <button class="btn ghost" type="button" data-fam="memcancel" data-member="${esc(m.id)}">إلغاء</button>
+            </div>
+          </form>
+        </div>`
+      : `<div class="fam-block-head">
+          <span class="tile t-${esc(m.tone || "ink")}">${ICON_OF[m.icon] || ICON.pill}</span>
+          <span class="fm-txt">
+            <span class="fm-top"><b>${esc(m.ar)}</b><button class="mem-edit" type="button" data-fam="memedit" data-member="${esc(m.id)}" aria-label="تعديل الاسم">${ICON.pencil}</button><i class="sec-n">${s.bought} / ${s.total}</i></span>
+            ${m.en ? `<span class="latin" dir="ltr">${esc(m.en)}</span>` : ""}
+          </span>
+          <button class="btn ghost add-btn" type="button" data-fam="add" data-member="${esc(m.id)}">${ICON.plus} إضافة دواء</button>
+        </div>`;
+    return `<section class="fam-block" id="m-${esc(m.id)}">
+      ${headRow}
+      <div class="fam-prog sm"><span style="width:${s.pct}%"></span></div>
+      ${form}
+      <div class="fam-table">${head}${body}</div>
+    </section>`;
+  }
+
+
+  function memberCard(d, m) {
+    const s = mStats(d, state.month, m);
+    return `<a class="fam-member" href="#/family/${esc(m.id)}" data-fam="open" data-member="${esc(m.id)}">
+      <span class="tile t-${esc(m.tone || "ink")}">${ICON_OF[m.icon] || ICON.pill}</span>
+      <span class="fm-txt">
+        <span class="fm-top"><b>${esc(m.ar)}</b><i class="sec-n">${s.bought} / ${s.total}</i></span>
+        ${m.en ? `<span class="latin" dir="ltr">${esc(m.en)}</span>` : ""}
+        <span class="fm-bar sm"><span style="width:${s.pct}%"></span></span>
+      </span>
+      <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></span>
+    </a>`;
+  }
+
+  function memberPage(sec, id) {
+    const d = data();
+    const m = d.members.find((x) => x.id === id);
+    if (!m) return sectionPage(sec);
+    const s = mStats(d, state.month, m);
+    const head = `<div class="ft-head"><span>اسم الدواء</span><span>التركيز</span><span>الكمية</span><span>الشراء</span></div>`;
+    const body = m.drugs.length
+      ? (VIEW.table ? head + m.drugs.map((x) => drugRow(d, x)).join("") : m.drugs.map((x) => rowCard(d, x)).join(""))
+      : `<div class="ft-empty">مفيش أدوية لسه · <button class="linkish" type="button" data-fam="add" data-member="${esc(m.id)}">زوّد أول دواء</button></div>`;
+    const form = state.addMember === m.id ? drugForm(`data-fam="save-new" data-member="${esc(m.id)}"`, {}) : "";
+    return `<div class="page-head">
+        <a class="back" href="#/family" data-fam="back" aria-label="رجوع">
+          <svg viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg>
+        </a>
+        <div class="ph-txt"><h2>${esc(m.ar)}</h2>${m.en ? `<span class="latin" dir="ltr">${esc(m.en)}</span>` : ""}<span>${s.bought} من ${s.total} · ${monthLabel(state.month)}</span></div>
+      </div>
+      <div class="fam-prog"><span style="width:${s.pct}%"></span></div>
+      <div class="fam-actions">
+        <button class="btn" type="button" data-fam="add" data-member="${esc(m.id)}">${ICON.plus} إضافة دواء</button>
+      </div>
+      ${form}
+      <div class="${VIEW.table ? "fam-table" : "fam-rows"}">${body}</div>
+      <p class="fam-note">قائمة للتنظيم فقط، مش بديل عن إرشادات الطبيب.</p>`;
+  }
+
+  /* ---------- section page ---------- */
+  function drugLine(x) {
+    const bits = [x.conc, x.qty].filter(Boolean).map(esc).join(" · ");
+    return `<button class="drug-line" type="button" data-fam="jump" data-member="${esc(x.member.id)}" data-id="${esc(x.id)}">
+      <span class="dl-main"><b>${esc(x.name)}</b><i>${bits || "—"}</i></span>
+      <span class="dl-who">${esc(x.member.ar)}</span>
+    </button>`;
+  }
+
+  function listBlock(d) {
+    const q = norm(state.q);
+    const active = q || state.chip !== "all";
+    if (!active) return VIEW.single
+      ? d.members.map((m) => memberBlock(d, m)).join("")
+      : d.members.map((m) => memberCard(d, m)).join("");
+
+    let list = allDrugs(d);
+    if (state.chip === "left") list = list.filter((x) => !bought(d, state.month, x.id));
+    if (state.chip === "done") list = list.filter((x) => bought(d, state.month, x.id));
+    if (q) list = list.filter((x) => norm([x.name, x.conc, x.qty, x.member.ar, x.member.en].join(" ")).includes(q));
+    if (!list.length) {
+      return `<div class="empty"><div class="empty-ico">⌕</div><b>مفيش دواء بالاسم ده</b><span>جرّب كلمة تانية، أو رجّع التصفية على الكل.</span></div>`;
+    }
+    return `<div class="fam-res"><div class="fam-res-head"><span>نتايج البحث</span><i>${list.length}</i></div>${list.map(drugLine).join("")}</div>`;
+  }
+
+  function sectionPage(sec) {
+    const d = data();
+    const s = stats(d, state.month);
+    if (!d.members.length) return emptyPage(sec);
+
+    const chips = [
+      ["all", "الكل", s.total],
+      ["left", "لسه هيتشترى", s.left],
+      ["done", "تم شراؤه", s.bought]
+    ].map(([k, label, n]) => `<button class="chip-btn${state.chip === k ? " on" : ""}" type="button" data-fam="chip" data-chip="${k}">${label} <i>${n}</i></button>`).join("");
+
+    return `<div class="page-head">
+        <a class="back" href="#/" data-back aria-label="رجوع">
+          <svg viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg>
+        </a>
+        <div class="ph-txt"><h2>${esc(sec.title)}</h2><span>${d.members.length} أفراد · ${s.total} دواء</span></div>
+      </div>
+
+      <section class="fam-month">
+        <div class="fm-row">
+          <button class="fm-step" type="button" data-fam="prev" aria-label="الشهر السابق"><svg viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></button>
+          <div class="fm-lab"><b>${monthLabel(state.month)}</b><i>${s.bought} من ${s.total} دواء</i></div>
+          <button class="fm-step" type="button" data-fam="next" aria-label="الشهر التالي"><svg viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg></button>
+        </div>
+        <div class="fm-bar"><span style="width:${s.pct}%"></span></div>
+        <div class="fm-foot"><span>${s.pct}% خلصنا</span><span>${s.left} باقي</span></div>
+      </section>
+
+      ${SYNC_ON ? `<p class="fam-share">أي حد معاه اللينك بيشوف القائمة والتعديلات. <span id="fsync" class="fam-sync ${state.sync}">${syncLabel()}</span></p>` : ""}
+      <div class="searchbox">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+        <input id="fq" type="search" inputmode="search" autocomplete="off" placeholder="دوّر على دواء بالعربي أو بالإنجليزي…" aria-label="بحث في الأدوية" value="${esc(state.q)}">
+        <button id="fclear" class="clear" type="button" data-fam="clearq" aria-label="مسح" ${state.q ? "" : "hidden"}>×</button>
+      </div>
+      <div class="fam-chips">${chips}</div>
+      <div id="fam-list">${listBlock(d)}</div>
+
+      <p class="fam-note">قائمة للتنظيم فقط، مش بديل عن إرشادات الطبيب.</p>
+      <div class="fam-tools">
+        <button class="btn ghost" type="button" data-fam="export">${ICON.down} نسخة احتياطية</button>
+        <button class="btn ghost" type="button" data-fam="import">${ICON.up} استيراد</button>
+        <input id="fimp" type="file" accept="application/json,.json" hidden>
+      </div>`;
+  }
+
+  function emptyPage(sec) {
+    return `<div class="page-head">
+        <a class="back" href="#/" data-back aria-label="رجوع">
+          <svg viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg>
+        </a>
+        <div class="ph-txt"><h2>${esc(sec.title)}</h2><span>${esc(sec.note)}</span></div>
+      </div>
+      <div class="empty">
+        <div class="empty-ico">${ICON.heart}</div>
+        <b>مفيش قائمة على الجهاز ده لسه</b>
+        <span>القائمة بتتحفظ على جهازك لوحده. استورد ملف النسخة الاحتياطية وهترجع زي ما هي.</span>
+        <div class="fam-tools center">
+          <button class="btn" type="button" data-fam="import">${ICON.up} استيراد النسخة</button>
+          <input id="fimp" type="file" accept="application/json,.json" hidden>
+        </div>
+      </div>`;
+  }
+
+  /* ---------- render entry ---------- */
+  function render(sec, id) {
+    const d = data();
+    state.month = state.month || d.month;
+    if (!VIEW.single && id) return memberPage(sec, id);
+    return sectionPage(sec);
+  }
+
+  function onFamilyRoute() {
+    const h = (location.hash || "").replace(/^#\/?/, "");
+    return h === "family" || h.indexOf("family/") === 0;
+  }
+
+  function repaint(keepScroll) {
+    if (!onFamilyRoute()) return;
+    const y = window.scrollY;
+    const sec = { id: "family", title: "علاج العيلة", note: "قائمة الأدوية الشهرية" };
+    const parts = (location.hash || "").replace(/^#\/?/, "").split("/").filter(Boolean);
+    document.getElementById("view").innerHTML = render(sec, VIEW.single ? null : (parts[1] || null));
+    if (keepScroll) window.scrollTo({ top: y });
+  }
+  function repaintList() {
+    const host = document.getElementById("fam-list");
+    if (!host) return;
+    host.innerHTML = listBlock(data());
+    const clr = document.getElementById("fclear");
+    if (clr) clr.hidden = !state.q;
+  }
+
+  /* ---------- actions ---------- */
+  function monthShift(n) {
+    const [y, m] = state.month.split("-").map(Number);
+    state.month = monthKey(new Date(y, m - 1 + n, 1));
+    const d = load();
+    if (d) { d.month = state.month; save(d); }
+    repaint(true);
+  }
+
+  function tick(id) {
+    const d = data();
+    d.ticks[state.month] = d.ticks[state.month] || {};
+    d.tun = d.tun || {};
+    d.tun[state.month] = d.tun[state.month] || {};
+    if (d.ticks[state.month][id]) { delete d.ticks[state.month][id]; d.tun[state.month][id] = 1; }
+    else { d.ticks[state.month][id] = 1; delete d.tun[state.month][id]; }
+    save(d);
+    repaint(true);
+  }
+
+  function addDrug(form, memberId) {
+    const d = data();
+    const m = d.members.find((x) => x.id === memberId);
+    if (!m) return;
+    const fd = new FormData(form);
+    const name = (fd.get("name") || "").toString().trim();
+    if (!name) { toast("اكتب اسم الدواء"); return; }
+    m.drugs.push({ id: uid(), name, conc: (fd.get("conc") || "").toString().trim(), qty: (fd.get("qty") || "").toString().trim() });
+    m.drugs.sort((a, b) => a.name.localeCompare(b.name, "en", { sensitivity: "base" }));
+    save(d);
+    state.addMember = null;
+    repaint(true);
+    toast("اتضاف");
+  }
+
+  function saveMember(form, memberId) {
+    const d = data();
+    const m = d.members.find((x) => x.id === memberId);
+    if (!m) return;
+    const fd = new FormData(form);
+    const ar = (fd.get("ar") || "").toString().trim();
+    const en = (fd.get("en") || "").toString().trim();
+    if (!ar) { toast("اكتب الاسم"); const i = form.querySelector("input[name=ar]"); if (i) { i.value = m.ar; i.focus(); } return; }
+    m.ar = ar;
+    m.en = en;
+    save(d);
+    state.editMember = null;
+    repaint(true);
+    toast("اتحفظ");
+  }
+
+  function editDrug(form, id) {
+    const d = data();
+    const fd = new FormData(form);
+    for (const m of d.members) {
+      const x = m.drugs.find((y) => y.id === id);
+      if (!x) continue;
+      const name = (fd.get("name") || "").toString().trim();
+      if (!name) { toast("اكتب اسم الدواء"); return; }
+      x.name = name;
+      x.conc = (fd.get("conc") || "").toString().trim();
+      x.qty = (fd.get("qty") || "").toString().trim();
+      if ("form" in x) delete x.form;
+      m.drugs.sort((a, b) => a.name.localeCompare(b.name, "en", { sensitivity: "base" }));
+    }
+    save(d);
+    state.editing = null;
+    repaint(true);
+    toast("اتحفظ");
+  }
+
+  function delDrug(id) {
+    { const dd = load(); if (dd) { dd.tomb = dd.tomb || []; if (dd.tomb.indexOf(id) < 0) dd.tomb.push(id); try { localStorage.setItem(KEY, JSON.stringify(dd)); } catch (e) {} } }
+    const d = data();
+    for (const m of d.members) {
+      const i = m.drugs.findIndex((x) => x.id === id);
+      if (i > -1) {
+        m.drugs.splice(i, 1);
+        Object.keys(d.ticks).forEach((k) => { if (d.ticks[k]) delete d.ticks[k][id]; });
+      }
+    }
+    save(d);
+    repaint(true);
+    toast("اتحذف");
+  }
+
+  function cleanForExport(d) {
+    const out = JSON.parse(JSON.stringify(d));
+    (out.members || []).forEach((m) => (m.drugs || []).forEach((x) => { delete x.form; }));
+    return out;
+  }
+
+  function exportFile() {
+    const d = data();
+    const iso = new Date().toISOString().slice(0, 10);
+    const blob = new Blob([JSON.stringify(cleanForExport(d), null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "family-backup-" + iso + ".json";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    toast("نزلت النسخة الاحتياطية");
+  }
+
+  function importFile(file) {
+    if (!file) return;
+    const fr = new FileReader();
+    fr.onload = () => {
+      try {
+        const d = JSON.parse(fr.result);
+        if (!d || !Array.isArray(d.members)) throw new Error("bad");
+        d.members = d.members.map((m, i) => ({
+          id: m.id || "m" + (i + 1),
+          ar: m.ar || m.arabic_name || "فرد " + (i + 1),
+          en: m.en || m.english_name || "",
+          icon: ICON_OF[m.icon] ? m.icon : (m.icon === "HeartPulse" ? "heart-pulse" : m.icon === "Pill" ? "pill" : m.icon === "ClipboardList" ? "clipboard" : m.icon === "ShieldCheck" ? "shield" : "pill"),
+          tone: ["ink", "gold", "teal", "clay"].includes(m.tone) ? m.tone : "ink",
+          drugs: (m.drugs || []).map((x) => ({ id: x.id || uid(), name: x.name || "", conc: x.conc || x.concentration || "", qty: x.qty || x.quantity || "" })).filter((x) => x.name)
+        }));
+        if (!d.ticks || typeof d.ticks !== "object") d.ticks = {};
+        if (!d.month) d.month = monthKey();
+        save(d);
+        state.month = d.month; state.q = ""; state.chip = "all";
+        repaint(true);
+        toast("اتقرأت القائمة");
+      } catch (e) { toast("الملف مش مقروء"); }
+    };
+    fr.readAsText(file);
+  }
+
+  function jumpTo(memberId, drugId) {
+    state.flash = drugId;
+    state.q = ""; state.chip = "all"; state.adding = null; state.addMember = null; state.editing = null;
+    repaint(true);
+    setTimeout(() => {
+      const el = document.querySelector('[data-drug="' + drugId + '"]');
+      if (el) el.scrollIntoView({ block: "center", behavior: "smooth" });
+      setTimeout(() => {
+        state.flash = null;
+        const e2 = document.querySelector(".ft-row.flash");
+        if (e2) e2.classList.remove("flash");
+      }, 1700);
+    }, 120);
+  }
+
+  /* ---------- events ---------- */
+  document.addEventListener("click", (e) => {
+    const el = e.target.closest("[data-fam]");
+    if (!el) return;
+    const act = el.getAttribute("data-fam");
+    const id = el.getAttribute("data-id");
+    if (act === "open") {
+      e.preventDefault();
+      state.addMember = null; state.editing = null; state.q = ""; state.chip = "all";
+      history.pushState(null, "", "#/family/" + el.getAttribute("data-member"));
+      repaint(false);
+      window.scrollTo({ top: 0 });
+      return;
+    }
+    if (act === "back") {
+      e.preventDefault();
+      history.replaceState(null, "", "#/family");
+      repaint(false);
+      window.scrollTo({ top: 0 });
+      return;
+    }
+    if (act === "jump") {
+      e.preventDefault();
+      if (VIEW.single) { jumpTo(el.getAttribute("data-member"), id); return; }
+      state.addMember = null; state.editing = null; state.flash = id;
+      history.pushState(null, "", "#/family/" + el.getAttribute("data-member"));
+      repaint(false);
+      setTimeout(() => { const r = document.querySelector('[data-drug="' + id + '"]'); if (r) r.scrollIntoView({ block: "center" }); }, 120);
+      return;
+    }
+    if (act === "prev") { e.preventDefault(); monthShift(-1); return; }
+    if (act === "next") { e.preventDefault(); monthShift(1); return; }
+    if (act === "chip") { e.preventDefault(); state.chip = el.getAttribute("data-chip"); repaint(true); return; }
+    if (act === "clearq") { e.preventDefault(); state.q = ""; const q = document.getElementById("fq"); if (q) q.value = ""; repaint(true); return; }
+    if (act === "tick") { e.preventDefault(); tick(id); return; }
+    if (act === "edit") { e.preventDefault(); state.editing = id; state.addMember = null; repaint(true); return; }
+    if (act === "memedit") { e.preventDefault(); state.editMember = el.getAttribute("data-member"); state.editing = null; state.addMember = null; repaint(true); setTimeout(() => { const i = document.querySelector(".mem-form input[name=ar]"); if (i) i.focus(); }, 60); return; }
+    if (act === "memcancel") { e.preventDefault(); state.editMember = null; repaint(true); return; }
+    if (act === "del") {
+      e.preventDefault();
+      if (state.confirmDel !== id) { state.confirmDel = id; repaint(true); return; }
+      state.confirmDel = null; delDrug(id); return;
+    }
+    if (act === "add") {
+      e.preventDefault();
+      state.addMember = el.getAttribute("data-member");
+      state.editing = null;
+      repaint(true);
+      setTimeout(() => {
+        const f = document.querySelector('.fam-block#m-' + state.addMember + ' .drug-form input');
+        if (f) { f.focus(); f.scrollIntoView({ block: "center", behavior: "smooth" }); }
+      }, 80);
+      return;
+    }
+    if (act === "cancel") { e.preventDefault(); state.addMember = null; state.editing = null; repaint(true); return; }
+    if (act === "export") { e.preventDefault(); exportFile(); return; }
+    if (act === "import") {
+      e.preventDefault();
+      const inp = document.getElementById("fimp");
+      if (inp) inp.click();
+      return;
+    }
+  });
+
+  document.addEventListener("submit", (e) => {
+    const f = e.target.closest("[data-fam]");
+    if (!f) return;
+    const act = f.getAttribute("data-fam");
+    if (act === "save-new") { e.preventDefault(); addDrug(f, f.getAttribute("data-member")); }
+    if (act === "save-edit") { e.preventDefault(); editDrug(f, f.getAttribute("data-id")); }
+    if (act === "memsave") { e.preventDefault(); saveMember(f, f.getAttribute("data-member")); }
+  });
+
+  document.addEventListener("input", (e) => {
+    if (e.target && e.target.id === "fq") { state.q = e.target.value; repaintList(); }
+  });
+  document.addEventListener("change", (e) => {
+    if (e.target && e.target.id === "fimp") { importFile(e.target.files && e.target.files[0]); e.target.value = ""; }
+  });
+
+  addEventListener("popstate", () => { state.addMember = null; state.editing = null; state.flash = null; });
+
+  if (SYNC_ON) {
+    setTimeout(() => pull(true), 60);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) pull(); });
+    setInterval(() => { if (!document.hidden) pull(); }, 45000);
+  }
+
+  window.HubFamily = { card, render, repaint };
+})();
+
+</script>
+<script>
+(function () {
+  "use strict";
+
+  const $ = (s, r) => (r || document).querySelector(s);
+  const params = new URLSearchParams(location.search);
+  const DEMO = params.get("demo") === "1";
+
+  const KIND_LABEL = { APK: "تطبيق أندرويد", SITE: "موقع", PDF: "ملف PDF" };
+  const AR_MONTHS = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+
+  const BASE = location.protocol === "file:"
+    ? (typeof SITE_URL === "string" ? SITE_URL : location.href.split("#")[0])
+    : location.origin + location.pathname;
+
+  function fmtDate(iso) {
+    if (!iso) return "—";
+    const [y, m, d] = iso.split("-").map(Number);
+    return `${d} ${AR_MONTHS[m - 1]} ${y}`;
+  }
+  function fmtSize(bytes) {
+    if (!bytes) return null;
+    if (bytes >= 1048576) return (bytes / 1048576).toFixed(1).replace(/\.0$/, "") + " ميجا";
+    return Math.max(1, Math.round(bytes / 1024)) + " كيلو";
+  }
+  function norm(s) {
+    return (s || "").toString().toLowerCase()
+      .replace(/[\u064B-\u0652\u0670\u0640]/g, "")
+      .replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه")
+      .replace(/[^\w\u0621-\u064A0-9\s.+-]/g, " ")
+      .replace(/\s+/g, " ").trim();
+  }
+  const hasFile = (it) => !!(it.file && (it.ready === true || DEMO));
+  function dlName(it) {
+    const base = it.file.split("/").pop();
+    const dot = base.lastIndexOf(".");
+    const ext = dot > -1 ? base.slice(dot) : "";
+    const stem = dot > -1 ? base.slice(0, dot) : base;
+    return it.version ? `${stem}-${it.version}${ext}` : base;
+  }
+  const itemUrl = (it) => BASE.replace(/[^/]*$/, "") + "#/" + it.sec + "/" + it.id;
+  const attr = (v) => String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+  function directLink(it) {
+    if (it.kind === "SITE" && it.url) return it.url;
+    if (hasFile(it)) return BASE.replace(/[^/]*$/, "") + String(it.file).replace(/^\.?\//, "");
+    if (it.url) return it.url;
+    return itemUrl(it);
+  }
+  const secUrl = (sec) => BASE.replace(/[^/]*$/, "") + "#/" + sec;
+  const homeUrl = () => BASE.replace(/[^/]*$/, "");
+
+  const GLYPH = {
+    SITE: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.6 12h16.8M12 3.5c2.3 2.4 3.4 5.3 3.4 8.5s-1.1 6.1-3.4 8.5c-2.3-2.4-3.4-5.3-3.4-8.5S9.7 5.9 12 3.5Z"/></svg>',
+    PDF: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h6.5L19 9v11.5H7z"/><path d="M13.2 3.7V9H19"/><path d="M9.6 15.2h6"/><path d="M9.6 17.6h4"/></svg>',
+    APPS: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>',
+    FILES: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7.5h5l2 2.5h8v8.5h-15z"/><path d="M4.5 7.5V5.5h5l2 2"/></svg>',
+    SITES: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.6 12h16.8M12 3.5c2.3 2.4 3.4 5.3 3.4 8.5s-1.1 6.1-3.4 8.5c-2.3-2.4-3.4-5.3-3.4-8.5S9.7 5.9 12 3.5Z"/></svg>'
+  };
+
+  function tile(it) {
+    const inner = GLYPH[it.kind] || `<span class="l">${it.letter || ""}</span>`;
+    return `<div class="tile t-${it.tone || "ink"}">${inner}</div>`;
+  }
+
+  function primary(it) {
+    if (it.kind === "SITE") {
+      return `<a class="btn" href="${it.url}" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-8.5 8.5"/><path d="M18.5 14v5.5H4.5V5.5H10"/></svg>
+        افتح الموقع</a>`;
+    }
+    if (hasFile(it)) {
+      return `<a class="btn" href="${it.file}" download="${dlName(it)}">
+        <svg viewBox="0 0 24 24"><path d="M12 4v11"/><path d="m7.5 11 4.5 4.5 4.5-4.5"/><path d="M4.5 20h15"/></svg>
+        تحميل</a>`;
+    }
+    if (it.url) {
+      return `<a class="btn ghost" href="${it.url}" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-8.5 8.5"/><path d="M18.5 14v5.5H4.5V5.5H10"/></svg>
+        النسخة الويب</a>`;
+    }
+    return `<span class="btn" aria-disabled="true">تحميل</span>`;
+  }
+
+  function metaChips(it) {
+    const out = [];
+    if (it.version) out.push(`<span class="chip k">نسخة ${it.version}</span>`);
+    if (it.updated) out.push(`<span class="chip">${fmtDate(it.updated)}</span>`);
+    const sz = fmtSize(it.size);
+    if (sz) out.push(`<span class="chip">${sz}</span>`);
+    return out.join("");
+  }
+
+  function card(it) {
+    return `<article class="card" data-id="${it.id}" tabindex="0" role="link" aria-label="${it.name}">
+      <div class="card-top">
+        ${tile(it)}
+        <div class="ct-txt">
+          <h3>${it.name}</h3>
+          ${it.latin ? `<span class="latin">${it.latin}</span>` : ""}
+        </div>
+      </div>
+      <p>${it.desc}</p>
+      <div class="meta">${metaChips(it)}</div>
+      <div class="card-foot">
+        <span class="kind">${KIND_LABEL[it.kind]}</span>
+        <div class="cf-actions">
+          ${primary(it)}
+          <button class="btn ghost copy-btn" type="button" data-copy="${attr(directLink(it))}" aria-label="انسخ لينك ${attr(it.name)}">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 6.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h.5"/></svg>
+            انسخ اللينك</button>
+        </div>
+      </div>
+    </article>`;
+  }
+
+  const itemsIn = (sec) => ITEMS.filter((i) => i.sec === sec);
+
+  function sectionCard(sec) {
+    if (sec.tool && window.HubFamily) return HubFamily.card(sec);
+    const items = itemsIn(sec.id);
+    if (!items.length) return "";
+    const preview = items.slice(0, 3).map((i) => i.name).join(" · ");
+    return `<a class="sec-card" href="#/${sec.id}" data-go="${sec.id}">
+      <span class="sec-ico s-${sec.id}">${GLYPH[sec.id.toUpperCase()] || ""}</span>
+      <span class="sec-txt">
+        <span class="sec-top"><b>${sec.title}</b><i class="sec-n">${items.length}</i></span>
+        <span class="sec-sub">${sec.note}</span>
+        <span class="sec-prev">${preview}</span>
+      </span>
+      <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></span>
+    </a>`;
+  }
+
+  /* ---------------- views ---------------- */
+
+  function renderHome(q) {
+    const query = norm(q);
+    const hero = `<section class="hero">
+      <h1>كل حاجة عملتها،<br><span>في صفحة واحدة.</span></h1>
+      <p>التطبيقات والمواقع والملفات. كل واحد ليه لينك لوحده تبعته لأي حد، وأي تحديث بينزل مكان القديم على نفس اللينك.</p>
+    </section>
+    <div class="searchbox">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+      <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="دوّر على تطبيق أو موقع أو ملف…" aria-label="بحث" value="${(q || "").replace(/"/g, "&quot;")}">
+      <button id="clear" class="clear" type="button" aria-label="مسح" ${q ? "" : "hidden"}>×</button>
+    </div>`;
+
+    if (query) {
+      const hits = ITEMS.filter((it) =>
+        norm([it.name, it.latin, it.desc, it.version, KIND_LABEL[it.kind]].join(" ")).includes(query));
+      const body = hits.length
+        ? `<section class="sec"><div class="sec-head"><h2>نتايج البحث</h2><span class="n">${hits.length}</span><span class="rule"></span></div>
+             <div class="grid">${hits.map(card).join("")}</div></section>`
+        : `<div class="empty"><div class="empty-ico">⌕</div><b>مفيش حاجة بالاسم ده</b><span>جرّب كلمة تانية، أو امسح البحث وشوف الكل.</span></div>`;
+      return hero + body;
+    }
+
+    const secs = SECTIONS.map(sectionCard).join("");
+    return hero + `<div class="sec-cards">${secs}</div>`;
+  }
+
+  function renderSection(sec) {
+    const items = itemsIn(sec.id);
+    return `<div class="page-head">
+        <a class="back" href="#/" data-back aria-label="رجوع">
+          <svg viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg>
+        </a>
+        <div class="ph-txt">
+          <h2>${sec.title}</h2>
+          <span>${items.length} · ${sec.note}</span>
+        </div>
+      </div>
+      <div class="grid">${items.map(card).join("")}</div>`;
+  }
+
+  /* ---------------- routing ---------------- */
+
+  function parseHash() {
+    const h = (location.hash || "").replace(/^#\/?/, "");
+    const parts = h.split("/").filter(Boolean);
+    return { sec: parts[0] || null, id: parts[1] || null };
+  }
+
+  let pushedForSheet = false;
+
+  function view() {
+    const { sec, id } = parseHash();
+    const section = SECTIONS.find((s) => s.id === sec && itemsIn(s.id).length);
+    const main = $("#view");
+    const famSec = SECTIONS.find((s) => s.id === "family");
+    if (sec === "family" && famSec && window.HubFamily) {
+      main.innerHTML = HubFamily.render(famSec, id);
+      document.title = "علاج العيلة · Aref";
+      window.scrollTo({ top: 0 });
+      return;
+    }
+    if (section) {
+      main.innerHTML = renderSection(section);
+    } else {
+      main.innerHTML = renderHome("");
+    }
+    const it = id ? ITEMS.find((x) => x.id === id) : null;
+    if (it) openSheet(it, false); else closeSheet(false);
+    document.title = section ? `${section.title} · Aref` : "Aref · كل اللي عملته";
+    if (!section) bindSearch();
+    window.scrollTo({ top: 0 });
+  }
+
+  function go(hash, push) {
+    if (push) { history.pushState(null, "", hash); }
+    else { history.replaceState(null, "", hash); }
+    view();
+  }
+
+  /* ---------------- search (home) ---------------- */
+
+  function bindSearch() {
+    const q = $("#q"), clear = $("#clear");
+    if (!q) return;
+    q.addEventListener("input", () => {
+      clear.hidden = !q.value;
+      const query = norm(q.value);
+      const wrap = $(".sec-cards");
+      if (!query) {
+        if (wrap) return;
+        $("#view").innerHTML = renderHome("");
+        bindSearch();
+        $("#q").focus();
+        return;
+      }
+      const hits = ITEMS.filter((it) =>
+        norm([it.name, it.latin, it.desc, it.version, KIND_LABEL[it.kind]].join(" ")).includes(query));
+      let host = $("#results");
+      if (!host) {
+        host = document.createElement("div");
+        host.id = "results";
+        $(".sec-cards")?.remove();
+        $("#view").appendChild(host);
+      }
+      host.innerHTML = hits.length
+        ? `<section class="sec"><div class="sec-head"><h2>نتايج البحث</h2><span class="n">${hits.length}</span><span class="rule"></span></div>
+             <div class="grid">${hits.map(card).join("")}</div></section>`
+        : `<div class="empty"><div class="empty-ico">⌕</div><b>مفيش حاجة بالاسم ده</b><span>جرّب كلمة تانية، أو امسح البحث وشوف الكل.</span></div>`;
+    });
+    clear.addEventListener("click", () => {
+      q.value = "";
+      clear.hidden = true;
+      view();
+      $("#q").focus();
+    });
+  }
+
+  /* ---------------- item sheet ---------------- */
+
+  function openSheet(it, push) {
+    const link = itemUrl(it);
+    $("#sheetBody").innerHTML = `
+      <div class="sheet-head">
+        ${tile(it)}
+        <div class="ct-txt">
+          <h3 id="sheetTitle">${it.name}</h3>
+          <span class="latin">${it.latin || ""}</span>
+        </div>
+      </div>
+      <p>${it.desc}</p>
+      <dl class="kv">
+        <dt>النوع</dt><dd>${KIND_LABEL[it.kind]}</dd>
+        ${it.version ? `<dt>النسخة</dt><dd>${it.version}</dd>` : ""}
+        <dt>آخر تحديث</dt><dd>${fmtDate(it.updated)}</dd>
+        <dt>الحجم</dt><dd>${fmtSize(it.size) || "—"}</dd>
+      </dl>
+      <div class="linkbox">
+        <code dir="ltr">${attr(directLink(it))}</code>
+        <button class="btn ghost" type="button" data-copy="${attr(directLink(it))}">
+          <svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 6.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h.5"/></svg>
+          نسخ</button>
+      </div>
+      <div class="row">${primary(it)}${it.url && it.kind !== "SITE" ? `<a class="btn ghost" href="${it.url}" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-8.5 8.5"/><path d="M18.5 14v5.5H4.5V5.5H10"/></svg>
+        النسخة الويب</a>` : ""}</div>`;
+    $("#sheet").hidden = false;
+    document.body.style.overflow = "hidden";
+    if (push) {
+      pushedForSheet = true;
+      history.pushState(null, "", "#/" + it.sec + "/" + it.id);
+    }
+  }
+
+  function closeSheet(useHistory) {
+    if ($("#sheet").hidden) return;
+    $("#sheet").hidden = true;
+    document.body.style.overflow = "";
+    if (useHistory === false) { pushedForSheet = false; return; }
+    if (pushedForSheet) { pushedForSheet = false; history.back(); }
+    else {
+      const { sec } = parseHash();
+      history.replaceState(null, "", sec ? "#/" + sec : "#/");
+    }
+  }
+
+  function toast(msg) {
+    const t = $("#toast");
+    t.textContent = msg;
+    t.hidden = false;
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => (t.hidden = true), 1800);
+  }
+
+  function legacyCopy(text) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-1000px";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    ta.remove();
+    return ok;
+  }
+
+  async function copy(text) {
+    let ok = false;
+    if (navigator.clipboard && window.isSecureContext) {
+      try {
+        ok = await Promise.race([
+          navigator.clipboard.writeText(text).then(() => true, () => false),
+          new Promise((r) => setTimeout(() => r(false), 1200))
+        ]);
+      } catch (e) { ok = false; }
+    }
+    if (!ok) ok = legacyCopy(text);
+    if (ok) { toast("اتنسخ"); return; }
+    window.prompt("انسخ اللينك:", text);
+    toast("مقدرتش أنسخ — اللينك ظاهر في المستطيل");
+  }
+
+  /* ---------------- theme ---------------- */
+
+  const THEME_KEY = "hub-theme";
+  function applyTheme(v) {
+    if (v) document.documentElement.setAttribute("data-theme", v);
+    else document.documentElement.removeAttribute("data-theme");
+  }
+  const forced = params.get("theme");
+  const saved = forced || localStorage.getItem(THEME_KEY);
+  if (saved) applyTheme(saved);
+  $("#theme").addEventListener("click", () => {
+    const isDark = document.documentElement.getAttribute("data-theme")
+      ? document.documentElement.getAttribute("data-theme") === "dark"
+      : matchMedia("(prefers-color-scheme: dark)").matches;
+    const next = isDark ? "light" : "dark";
+    applyTheme(next);
+    localStorage.setItem(THEME_KEY, next);
+  });
+
+  /* ---------------- events ---------------- */
+
+  document.addEventListener("click", (e) => {
+    const cp = e.target.closest("[data-copy]");
+    if (cp) { e.preventDefault(); copy(cp.getAttribute("data-copy")); return; }
+
+    if (e.target.closest("[data-close]")) { e.preventDefault(); closeSheet(); return; }
+
+    const back = e.target.closest("[data-back]");
+    if (back) { e.preventDefault(); go("#/", true); return; }
+
+    const goSec = e.target.closest("[data-go]");
+    if (goSec) { e.preventDefault(); go("#/" + goSec.getAttribute("data-go"), true); return; }
+
+    const c = e.target.closest(".card");
+    if (c) {
+      if (e.target.closest("a.btn, .btn")) return;
+      e.preventDefault();
+      const it = ITEMS.find((x) => x.id === c.dataset.id);
+      if (it) openSheet(it, true);
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") { closeSheet(); return; }
+    const c = e.target.closest && e.target.closest(".card");
+    if (c && (e.key === "Enter" || e.key === " ")) {
+      e.preventDefault();
+      const it = ITEMS.find((x) => x.id === c.dataset.id);
+      if (it) openSheet(it, true);
+    }
+  });
+
+  addEventListener("popstate", () => { pushedForSheet = false; view(); });
+
+  /* ---------------- boot ---------------- */
+
+  $("#built").textContent = fmtDate(BUILT);
+  const initialQ = params.get("q") || "";
+  if (initialQ) {
+    $("#view").innerHTML = renderHome(initialQ);
+    bindSearch();
+  } else {
+    view();
+  }
+})();
+
+</script>
+</body>
+</html>
