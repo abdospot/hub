@@ -1,6 +1,6 @@
 /* نسخة الصفحة على الجهاز: بتفتح من غير نت بعد أول زيارة.
    بيانات علاج العيلة بتيجي من الشبكة ومش بتتخزن هنا خالص. */
-const CACHE = "hub-shell-v1";
+const CACHE = "hub-shell-v2";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png"];
 
 self.addEventListener("install", (e) => {
