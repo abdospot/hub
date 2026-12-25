@@ -440,6 +440,10 @@ b,strong{font-weight:700}
 .copy-btn:active{transform:scale(.97)}
 @media (max-width:360px){.copy-btn{font-size:11px;padding:7px 9px}}
 
+/* ---------- أيقونات التطبيقات ---------- */
+.tile.has-img{padding:0;overflow:hidden;background:var(--card)}
+.tile.has-img img{width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit}
+
 </style>
 </head>
 <body>
@@ -526,6 +530,7 @@ const ITEMS = [
     "tone": "ink",
     "file": "files/abaati-med.apk",
     "url": "https://abdullah-tracker.web.app",
+    "icon": "icon-abaati-med.png",
     "ready": true,
     "size": 25069037
   },
@@ -542,6 +547,7 @@ const ITEMS = [
     "tone": "gold",
     "file": "files/academy.apk",
     "url": null,
+    "icon": "icon-academy.png",
     "ready": true,
     "size": 669430
   },
@@ -558,6 +564,7 @@ const ITEMS = [
     "tone": "gold",
     "file": "files/flousy.apk",
     "url": null,
+    "icon": "icon-flousy.png",
     "ready": true,
     "size": 152420
   },
@@ -574,6 +581,7 @@ const ITEMS = [
     "tone": "teal",
     "file": null,
     "url": "https://abdospot.github.io/teaching/",
+    "icon": null,
     "ready": false,
     "size": null
   },
@@ -590,6 +598,7 @@ const ITEMS = [
     "tone": "gold",
     "file": null,
     "url": "https://abdospot.github.io/",
+    "icon": "icon-academy-site.png",
     "ready": false,
     "size": null
   },
@@ -606,6 +615,7 @@ const ITEMS = [
     "tone": "ink",
     "file": null,
     "url": "https://abdullah-tracker.web.app",
+    "icon": "icon-tracker-web.png",
     "ready": false,
     "size": null
   },
@@ -622,6 +632,7 @@ const ITEMS = [
     "tone": "teal",
     "file": null,
     "url": "https://abdullah-tracker.web.app/peds-infectious/",
+    "icon": "icon-peds-web.svg",
     "ready": false,
     "size": null
   },
@@ -638,6 +649,7 @@ const ITEMS = [
     "tone": "clay",
     "file": null,
     "url": "https://my-data-efb3e.web.app/",
+    "icon": "icon-my-data.png",
     "ready": false,
     "size": null
   }
@@ -1386,6 +1398,9 @@ const ITEMS = [
   };
 
   function tile(it) {
+    if (it.icon) {
+      return `<div class="tile t-${it.tone || "ink"} has-img"><img src="${attr(it.icon)}" alt="" loading="lazy" decoding="async"></div>`;
+    }
     const inner = GLYPH[it.kind] || `<span class="l">${it.letter || ""}</span>`;
     return `<div class="tile t-${it.tone || "ink"}">${inner}</div>`;
   }
